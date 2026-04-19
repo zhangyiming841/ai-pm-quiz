@@ -1,0 +1,55 @@
+{
+  "session": "morning",
+  "day": 1,
+  "theme": "LLM 基础原理（上）",
+  "knowledge_points": [
+    {
+      "category": "A",
+      "title": "Transformer 架构（Transformer Architecture）",
+      "explanation": "Transformer 是所有主流大语言模型（GPT、Claude、Gemini）的基础架构，2017 年由 Google 提出。核心机制是 Self-Attention（自注意力），让模型在处理每个词时能同时"看到"句子中所有其他词，从而理解复杂的上下文关系。相比之前的 RNN，Transformer 可以并行计算，训练速度更快，也能处理更长的文本。",
+      "pm_perspective": "PM 不需要懂 Transformer 的数学细节，但要知道它是为什么现代 AI 如此强大的根本原因。当工程师说"模型的注意力层"出问题时，你要能理解这是在说什么，以及它会影响哪些产品功能（如长文档理解能力）。",
+      "memory_hook": "Transformer = 每个词都能「环顾四周」看其他词"
+    },
+    {
+      "category": "A",
+      "title": "Token 与 Tokenizer（分词器）",
+      "explanation": "LLM 不直接处理文字，而是把文字切成 Token（词片段）再处理。英文单词通常是 1 个 token，中文每个字约 1-2 个 token，\"Hello world\" 约 2 个 token。常用分词算法是 BPE（字节对编码）。Token 数量直接决定 API 调用费用和输入长度限制。",
+      "pm_perspective": "Token 是 AI 产品的成本计量单位。设计产品时要考虑：用户输入多长？系统提示（System Prompt）占多少 token？输出多少 token？这直接影响产品的边际成本。中文 token 效率比英文低，同样内容中文消耗更多 token，面向中文用户的产品要特别注意成本。",
+      "memory_hook": "Token = AI 的「计费单位」，中文比英文贵"
+    },
+    {
+      "category": "A",
+      "title": "Context Window（上下文窗口）",
+      "explanation": "模型一次能处理的最大 token 数量。GPT-4 约 128K token，Claude 3.5 可达 200K token，Gemini 1.5 Pro 达 1M token。超出上下文窗口的内容模型直接「遗忘」，无法参与当前对话。Context Window 越大，越能处理长文档，但计算成本也更高。",
+      "pm_perspective": "Context Window 大小决定了产品能处理哪些场景。分析整本合同？审查长篇报告？处理整段对话历史？这些都受 Context Window 限制。在产品设计中，要规划「当上下文超出限制时如何优雅降级」，比如自动压缩历史对话、提示用户开新对话等。",
+      "memory_hook": "Context Window = 模型的「短期记忆」，超出就忘"
+    }
+  ],
+  "interview_questions": [
+    {
+      "question": "请简单解释一下 LLM 是什么，以及为什么近两年 AI 产品爆发？",
+      "type": "技术追问",
+      "framework": "先定义 → 解释核心突破 → 联系产品影响",
+      "key_points": [
+        "LLM（大语言模型）是基于 Transformer 架构、用海量文本训练的 AI 模型，能理解和生成自然语言",
+        "爆发原因：Scaling Law（更大模型效果更好）+ Instruction Tuning（让模型听指令）+ RLHF（让输出更符合人类偏好）",
+        "ChatGPT 是关键转折点：首次让普通用户能自然对话使用 AI",
+        "对产品的影响：从「结构化输入」到「自然语言交互」，门槛大幅降低，应用场景爆炸式扩展"
+      ],
+      "trap": "不要只说「参数更多了」，面试官想看你能把技术突破和产品影响连起来讲"
+    },
+    {
+      "question": "Token 限制对 AI 产品设计有什么影响？你在产品中会如何应对？",
+      "type": "产品设计",
+      "framework": "识别影响 → 列举场景 → 给出设计策略",
+      "key_points": [
+        "影响用户体验：长对话、长文档处理受限，用户可能突然发现 AI「忘记」了之前说的话",
+        "影响成本结构：Token 越多费用越高，System Prompt 过长会显著增加每次调用成本",
+        "应对策略一：上下文压缩（自动摘要历史对话，只保留关键信息）",
+        "应对策略二：分段处理（长文档拆分成块，分批处理后汇总）",
+        "应对策略三：在 UI 层提示用户（显示「对话已接近长度限制，建议开新对话」）"
+      ],
+      "trap": "别忘了从成本角度分析，面试官会追问「如何控制 Token 消耗」"
+    }
+  ]
+}

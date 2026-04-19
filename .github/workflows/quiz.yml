@@ -1,0 +1,53 @@
+name: AI PM Quiz Push
+
+on:
+  schedule:
+    # Morning: 07:00 CST = 23:00 UTC (previous day)
+    - cron: '0 23 * * *'
+    # Afternoon: 14:00 CST = 06:00 UTC
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      session:
+        description: 'Session to send (morning or afternoon)'
+        required: true
+        default: 'morning'
+        type: choice
+        options:
+          - morning
+          - afternoon
+
+jobs:
+  send-quiz:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Determine session from schedule
+        id: session
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "SESSION=${{ github.event.inputs.session }}" >> $GITHUB_ENV
+          else
+            # UTC hour when triggered:
+            # cron '0 23 * * *' → hour 23 → morning session
+            # cron '0 6 * * *'  → hour 6  → afternoon session
+            HOUR=$(date -u +%H)
+            if [ "$HOUR" = "23" ]; then
+              echo "SESSION=morning" >> $GITHUB_ENV
+            else
+              echo "SESSION=afternoon" >> $GITHUB_ENV
+            fi
+          fi
+
+      - name: Send quiz to Feishu
+        env:
+          FEISHU_WEBHOOK_QUIZ: ${{ secrets.FEISHU_WEBHOOK_QUIZ }}
+        run: node send-quiz.js $SESSION

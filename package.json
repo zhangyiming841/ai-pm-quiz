@@ -1,0 +1,10 @@
+{
+  "name": "ai-pm-quiz",
+  "version": "1.0.0",
+  "description": "AI PM interview prep daily quiz push to Feishu",
+  "type": "module",
+  "scripts": {
+    "morning": "node send-quiz.js morning",
+    "afternoon": "node send-quiz.js afternoon"
+  }
+}
