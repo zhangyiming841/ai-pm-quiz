@@ -6,8 +6,8 @@
     {
       "category": "A",
       "title": "Transformer 架构（Transformer Architecture）",
-      "explanation": "Transformer 是所有主流大语言模型（GPT、Claude、Gemini）的基础架构，2017 年由 Google 提出。核心机制是 Self-Attention（自注意力），让模型在处理每个词时能同时"看到"句子中所有其他词，从而理解复杂的上下文关系。相比之前的 RNN，Transformer 可以并行计算，训练速度更快，也能处理更长的文本。",
-      "pm_perspective": "PM 不需要懂 Transformer 的数学细节，但要知道它是为什么现代 AI 如此强大的根本原因。当工程师说"模型的注意力层"出问题时，你要能理解这是在说什么，以及它会影响哪些产品功能（如长文档理解能力）。",
+      "explanation": "Transformer 是所有主流大语言模型（GPT、Claude、Gemini）的基础架构，2017 年由 Google 提出。核心机制是 Self-Attention（自注意力），让模型在处理每个词时能同时「看到」句子中所有其他词，从而理解复杂的上下文关系。相比之前的 RNN，Transformer 可以并行计算，训练速度更快，也能处理更长的文本。",
+      "pm_perspective": "PM 不需要懂 Transformer 的数学细节，但要知道它是为什么现代 AI 如此强大的根本原因。当工程师说「模型的注意力层」出问题时，你要能理解这是在说什么，以及它会影响哪些产品功能（如长文档理解能力）。",
       "memory_hook": "Transformer = 每个词都能「环顾四周」看其他词"
     },
     {
